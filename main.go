@@ -147,7 +147,7 @@ func loadConfig() {
 }
 
 func connectDB() {
-	postgresUrl := os.Getenv("POSTGRES_URL")
+	postgresUrl := strings.TrimSpace(os.Getenv("POSTGRES_URL"))
 	if postgresUrl == "" {
 		log.Fatal("POSTGRES_URL environment variable must be set")
 	}
